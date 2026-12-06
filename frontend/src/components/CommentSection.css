@@ -1,0 +1,129 @@
+.comments {
+  margin-top: 24px;
+}
+.comments h3 {
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.muted {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.comment-form {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.comment-input {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.comment-input input {
+  width: 100%;
+  padding: 6px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  outline: none;
+  font-size: 14px;
+}
+.comment-input input:focus {
+  border-bottom: 2px solid var(--text);
+}
+.comment-form-actions,
+.comment-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.comment-signin {
+  margin: 0 0 32px;
+  font-size: 14px;
+}
+.comment-signin a {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.comment {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.comment-main {
+  flex: 1;
+  min-width: 0;
+}
+.comment-head {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.comment-head span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.comment-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.comment-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.comment-edit textarea {
+  width: 100%;
+  padding: 6px 0;
+  border: none;
+  border-bottom: 2px solid var(--text);
+  outline: none;
+  resize: vertical;
+}
+
+.comment-menu {
+  position: relative;
+}
+.menu-pop {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  z-index: 20;
+  min-width: 140px;
+  padding: 8px 0;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.menu-pop button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  font-size: 14px;
+}
+.menu-pop button svg {
+  font-size: 20px;
+}
+.menu-pop button:hover {
+  background: var(--bg-soft);
+}
