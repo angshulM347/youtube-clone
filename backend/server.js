@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import path from "path";
+import { fileURLToPath } from "url";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import channelRoutes from "./routes/channelRoutes.js";
@@ -10,6 +12,7 @@ import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
 dotenv.config();
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
 app.use(
@@ -19,6 +22,9 @@ app.use(
   })
 );
 app.use(express.json({ limit: "1mb" }));
+
+// Static assets (seed thumbnails and banners)
+app.use("/static", express.static(path.join(__dirname, "public")));
 
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 
