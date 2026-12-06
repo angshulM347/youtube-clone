@@ -1,0 +1,21 @@
+.content {
+  padding-top: var(--header-h);
+  min-height: 100vh;
+  transition: margin-left 0.2s ease;
+}
+.content.with-sidebar {
+  margin-left: var(--sidebar-w);
+}
+.content.with-mini {
+  margin-left: var(--sidebar-mini-w);
+}
+
+/* Phones: no rail at all, sidebar only as a drawer */
+@media (max-width: 656px) {
+  .mini-sidebar {
+    display: none;
+  }
+  .content.with-mini {
+    margin-left: 0;
+  }
+}
