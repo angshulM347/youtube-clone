@@ -1,0 +1,248 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 16px;
+  background: var(--bg);
+}
+
+.header-start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  padding-right: 14px;
+}
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+.logo-region {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ---------- Search ---------- */
+.header-center {
+  flex: 0 1 640px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.search-form {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border: 1px solid #ccc;
+  border-right: none;
+  border-radius: 40px 0 0 40px;
+  padding: 0 4px 0 16px;
+  min-width: 0;
+}
+.search-box:focus-within {
+  border-color: #1c62b9;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  min-width: 0;
+  background: transparent;
+}
+.clear-btn {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  display: flex;
+  padding: 6px;
+  border-radius: 50%;
+}
+.clear-btn:hover {
+  background: var(--bg-hover);
+}
+.search-btn {
+  width: 64px;
+  height: 40px;
+  border: 1px solid #ccc;
+  border-radius: 0 40px 40px 0;
+  background: #f8f8f8;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-btn:hover {
+  background: var(--bg-hover);
+}
+
+/* ---------- Right side ---------- */
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.mobile-search-btn,
+.back-btn {
+  display: none;
+}
+
+.signin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 500;
+}
+.signin-btn:hover {
+  background: var(--blue-soft);
+  border-color: transparent;
+}
+
+.account {
+  position: relative;
+}
+.account-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 4px 8px 4px 4px;
+  border-radius: 20px;
+}
+.account-btn:hover {
+  background: var(--bg-soft);
+}
+.account-name {
+  font-size: 14px;
+  font-weight: 500;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-menu {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  width: 280px;
+  padding: 8px 0;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.account-menu-head {
+  display: flex;
+  gap: 12px;
+  padding: 8px 16px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.account-menu-head div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.account-menu-head span {
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account-menu a,
+.account-menu button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  text-align: left;
+}
+.account-menu a svg,
+.account-menu button svg {
+  font-size: 22px;
+}
+.account-menu a:hover,
+.account-menu button:hover {
+  background: var(--bg-soft);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .account-name {
+    display: none;
+  }
+}
+
+@media (max-width: 656px) {
+  .header {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .header-center {
+    display: none;
+  }
+  .mobile-search-btn {
+    display: inline-flex;
+  }
+  .create-btn span,
+  .hide-sm {
+    display: none;
+  }
+  .create-btn {
+    padding: 0 10px;
+  }
+  .signin-btn span {
+    display: none;
+  }
+  .signin-btn {
+    padding: 0 8px;
+  }
+
+  /* Full-width search mode */
+  .header.searching .header-start,
+  .header.searching .header-end {
+    display: none;
+  }
+  .header.searching .header-center {
+    display: flex;
+    flex: 1;
+  }
+  .header.searching .back-btn {
+    display: inline-flex;
+  }
+}
