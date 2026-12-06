@@ -6,9 +6,6 @@ import { validateChannel, hasErrors } from "../utils/validators.js";
 import { slugify } from "../utils/token.js";
 import { formatVideo, CHANNEL_CARD_FIELDS } from "../utils/formatVideo.js";
 
-const DEFAULT_BANNER =
-  "https://images.unsplash.com/photo-1557683316-973673baf926?w=1600&q=60";
-
 // Finds a free @handle based on the channel name.
 const uniqueHandle = async (name) => {
   const base = slugify(name);
@@ -40,7 +37,7 @@ export const createChannel = asyncHandler(async (req, res) => {
     handle: await uniqueHandle(channelName),
     owner: req.user._id,
     description: description.trim(),
-    channelBanner: channelBanner.trim() || DEFAULT_BANNER,
+    channelBanner: channelBanner.trim(),
     channelAvatar: channelAvatar.trim() || req.user.avatar,
   });
 

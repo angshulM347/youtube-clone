@@ -1,18 +1,16 @@
 import mongoose from "mongoose";
 
 export const CATEGORIES = [
-  "Music",
-  "Gaming",
-  "Education",
   "Programming",
+  "Music",
+  "Education",
   "Movies",
-  "Sports",
-  "Travel",
-  "Cooking",
+  "Nature",
+  "Gaming",
   "Technology",
+  "Sports",
   "Comedy",
-  "News",
-  "Fitness",
+  "Cooking",
 ];
 
 const videoSchema = new mongoose.Schema(

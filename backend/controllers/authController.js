@@ -35,7 +35,7 @@ export const register = asyncHandler(async (req, res) => {
     username: username.trim(),
     email: email.trim().toLowerCase(),
     password,
-    avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(username.trim())}`,
+    avatar: "", // the frontend shows an initial-letter avatar when this is empty
   });
 
   // Registration does not log the user in: the frontend redirects to /login.
