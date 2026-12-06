@@ -1,0 +1,19 @@
+.home {
+  position: relative;
+  padding: 0 24px 40px;
+}
+
+.search-summary {
+  margin: 4px 0 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.search-summary a {
+  color: var(--blue);
+}
+
+@media (max-width: 656px) {
+  .home {
+    padding: 0 12px 32px;
+  }
+}
