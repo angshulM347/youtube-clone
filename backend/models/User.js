@@ -35,11 +35,11 @@ const userSchema = new mongoose.Schema(
 );
 
 // Hash the password whenever it is created or changed.
-userSchema.pre("save", async function hashPassword(next) {
-  if (!this.isModified("password")) return next();
+// (async hook without `next`, as recommended for Mongoose 7+)
+userSchema.pre("save", async function hashPassword() {
+  if (!this.isModified("password")) return;
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
-  next();
 });
 
 userSchema.methods.matchPassword = function matchPassword(enteredPassword) {
