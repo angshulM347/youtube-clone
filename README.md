@@ -333,3 +333,4 @@ File metadata (video URL, thumbnail URL) is stored in the database.
 
 - `node_modules` and `.env` files are not committed (see `.gitignore`).
 - VidTube is a learning project and is not affiliated with YouTube or Google.
+# youtube-clone
